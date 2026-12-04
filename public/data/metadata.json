@@ -1,0 +1,51 @@
+{
+  "syncedAt": "2026-12-04T07:31:05.265Z",
+  "sources": {
+    "gamemaster": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/gamemaster/",
+    "rankings": "https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/all/overall/",
+    "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"
+  },
+  "counts": {
+    "pokemon": 1787,
+    "uniqueSpecies": 1025,
+    "releasedInGo": 1644,
+    "gigantamaxForms": 34,
+    "moves": 358,
+    "rankings1500": 1157,
+    "rankings2500": 853,
+    "rankings10000": 410,
+    "alternateSprites": 219
+  },
+  "recentUpdates": [
+    {
+      "sha": "25cfce5",
+      "date": "2026-12-03T16:12:46Z",
+      "message": "Super Mega Slowbro, moveset and ranking tweaks",
+      "url": "https://github.com/pvpoke/pvpoke/commit/25cfce538f253dd0acbd01499be9782363546fbf"
+    },
+    {
+      "sha": "9aa4d58",
+      "date": "2026-12-01T23:21:12Z",
+      "message": "Cup cleanup",
+      "url": "https://github.com/pvpoke/pvpoke/commit/9aa4d58b263712af45df0379155dae09197070bb"
+    },
+    {
+      "sha": "18437d4",
+      "date": "2026-12-01T23:19:01Z",
+      "message": "Updated Gymbreakers rankings",
+      "url": "https://github.com/pvpoke/pvpoke/commit/18437d46ba0c5c69eb6b013834cef9e77f00c680"
+    },
+    {
+      "sha": "12ead64",
+      "date": "2026-12-01T22:51:47Z",
+      "message": "Update notes and cleanup",
+      "url": "https://github.com/pvpoke/pvpoke/commit/12ead6456d5c99af22695d1480afadf64a0ec6cb"
+    },
+    {
+      "sha": "3b6d77a",
+      "date": "2026-12-01T22:31:17Z",
+      "message": "Updated Synchronoise stats, movesets",
+      "url": "https://github.com/pvpoke/pvpoke/commit/3b6d77a12d382f4120054e99b02fc118a9d96721"
+    }
+  ]
+}

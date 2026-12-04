@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="26" fill="#080D1A" />
+  <g transform="translate(13, 10)">
+    <path
+      d="M 0,0 L 30,0 C 51,0 64,14.5 64,38 C 64,61.5 51,76 30,76 L 0,76 L 0,68.5 L 7.5,67 L 7.5,9 L 0,7.5 Z M 19.5,11.5 L 19.5,64.5 L 28.5,64.5 C 43,64.5 51,54.5 51,38 C 51,21.5 43,11.5 28.5,11.5 Z"
+      fill="#FFFFFF"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+    />
+  </g>
+  <g transform="translate(43, 34)">
+    <path
+      d="M 0,0 L 30,0 C 51,0 64,14.5 64,38 C 64,61.5 51,76 30,76 L 0,76 L 0,68.5 L 7.5,67 L 7.5,9 L 0,7.5 Z M 19.5,11.5 L 19.5,64.5 L 28.5,64.5 C 43,64.5 51,54.5 51,38 C 51,21.5 43,11.5 28.5,11.5 Z"
+      fill="#FFFFFF"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      stroke="#080D1A"
+      stroke-width="4"
+      stroke-linejoin="round"
+      paint-order="stroke fill"
+    />
+  </g>
+</svg>

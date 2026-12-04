@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSlide 0.22s ease-out forwards;
+}
+
+/* Hide scrollbars on horizontal mobile pill strips while preserving smooth touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Premium Consumer Surface Cards */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .surface-card {
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.surface-card-hover {
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.surface-card-hover:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+  transform: translateY(-1px);
+}
+
+.dark .surface-card-hover:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.art-pedestal {
+  background: radial-gradient(circle at 50% 60%, rgba(226, 232, 240, 0.55) 0%, rgba(248, 250, 252, 0) 70%);
+}
+
+.dark .art-pedestal {
+  background: radial-gradient(circle at 50% 60%, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0) 70%);
+}
+
+.shadow-aura {
+  filter: drop-shadow(0 0 8px rgba(147, 51, 234, 0.55));
+}
+
+.purified-aura {
+  filter: drop-shadow(0 0 8px rgba(148, 163, 184, 0.65));
+}
+
+/* Debraj Develops (DD) Intro Monogram Animation */
+@keyframes ddFirstReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-5px, -3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes ddSecondReveal {
+  0% {
+    opacity: 0;
+    transform: translate(11px, 10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes ddStageSettle {
+  0% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.dd-first-d {
+  opacity: 0;
+  animation: ddFirstReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+.dd-second-d {
+  opacity: 0;
+  animation: ddSecondReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+}
+
+.dd-logo-stage {
+  animation: ddStageSettle 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-first-d,
+  .dd-second-d,
+  .dd-logo-stage {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
