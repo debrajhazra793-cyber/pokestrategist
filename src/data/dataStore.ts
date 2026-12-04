@@ -84,15 +84,29 @@ export function buildDataset(
   };
 }
 
+async function fetchJson<T>(path: string): Promise<T> {
+  const res = await fetch(path);
+  if (!res.ok) {
+    throw new Error(`Failed to load ${path} (HTTP ${res.status})`);
+  }
+  const contentType = res.headers.get('content-type') || '';
+  if (contentType.includes('text/html')) {
+    throw new Error(`Expected JSON from ${path}, got HTML`);
+  }
+  return res.json() as Promise<T>;
+}
+
 export async function loadBundledDataset(): Promise<PokeDataset> {
+  const base = import.meta.env.BASE_URL;
+  const dataBase = `${base}data/`;
   const [pokemon, moves, r1500, r2500, r10000, spriteMap, metadata] = await Promise.all([
-    fetch('/data/pokemon.json').then((r) => r.json()),
-    fetch('/data/moves.json').then((r) => r.json()),
-    fetch('/data/rankings-1500.json').then((r) => r.json()),
-    fetch('/data/rankings-2500.json').then((r) => r.json()),
-    fetch('/data/rankings-10000.json').then((r) => r.json()),
-    fetch('/data/sprite-map.json').then((r) => r.json()),
-    fetch('/data/metadata.json').then((r) => r.json()),
+    fetchJson<PokemonSpecies[]>(`${dataBase}pokemon.json`),
+    fetchJson<MoveData[]>(`${dataBase}moves.json`),
+    fetchJson<RankingEntry[]>(`${dataBase}rankings-1500.json`),
+    fetchJson<RankingEntry[]>(`${dataBase}rankings-2500.json`),
+    fetchJson<RankingEntry[]>(`${dataBase}rankings-10000.json`),
+    fetchJson<Record<string, number>>(`${dataBase}sprite-map.json`),
+    fetchJson<DataMetadata>(`${dataBase}metadata.json`),
   ]);
 
   return buildDataset(pokemon, moves, r1500, r2500, r10000, spriteMap, metadata);
